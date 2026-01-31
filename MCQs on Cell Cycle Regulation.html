@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQs on Human Genetics Lecture No. 3 Quiz</title>
+    <style>
+        :root {
+            --bg-color: #f5f7fa;
+            --container-bg: white;
+            --text-color: #333;
+            --border-color: #ddd;
+            --primary-color: #3498db;
+            --header-color: #2c3e50;
+            --secondary-text: #7f8c8d;
+            --progress-bg: #ecf0f1;
+            --question-bg: #f8f9fa;
+            --option-bg: #fff;
+            --option-hover: #f1f8ff;
+            --option-selected: #d1ecf1;
+            --correct-bg: #d4edda;
+            --correct-border: #28a745;
+            --incorrect-bg: #f8d7da;
+            --incorrect-border: #dc3545;
+            --button-bg: #3498db;
+            --button-hover: #2980b9;
+            --button-disabled: #bdc3c7;
+            --restart-bg: #2ecc71;
+            --restart-hover: #27ae60;
+            --review-bg: #f39c12;
+            --review-hover: #e67e22;
+            --toggle-bg: #ecf0f1;
+            --toggle-slider: white;
+            --toggle-text: #7f8c8d;
+        }
+
+        .dark-mode {
+            --bg-color: #1a1a2e;
+            --container-bg: #16213e;
+            --text-color: #e6e6e6;
+            --border-color: #394867;
+            --primary-color: #4cc9f0;
+            --header-color: #e6e6e6;
+            --secondary-text: #a9a9a9;
+            --progress-bg: #394867;
+            --question-bg: #1f4068;
+            --option-bg: #16213e;
+            --option-hover: #1f4068;
+            --option-selected: #1f4068;
+            --correct-bg: #2d5a2d;
+            --correct-border: #4caf50;
+            --incorrect-bg: #5a2d2d;
+            --incorrect-border: #f44336;
+            --button-bg: #4cc9f0;
+            --button-hover: #3aa8d0;
+            --button-disabled: #5d6d7e;
+            --restart-bg: #2ecc71;
+            --restart-hover: #27ae60;
+            --review-bg: #f39c12;
+            --review-hover: #e67e22;
+            --toggle-bg: #394867;
+            --toggle-slider: #4cc9f0;
+            --toggle-text: #e6e6e6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+            position: relative;
+        }
+        h1 {
+            color: var(--header-color);
+            margin-bottom: 5px;
+            font-size: 24px;
+            transition: color 0.3s;
+        }
+        .author {
+            color: var(--secondary-text);
+            font-style: italic;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .description {
+            color: var(--secondary-text);
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+        .theme-toggle {
+            position: absolute;
+            top: 35px; /* Adjusted to align with author name */
+            right: 0;
+            display: flex;
+            align-items: center;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 120px;
+            height: 34px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--toggle-bg);
+            transition: .4s;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--toggle-text);
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 60px;
+            left: 4px;
+            bottom: 4px;
+            background-color: var(--toggle-slider);
+            transition: .4s;
+            border-radius: 34px;
+            z-index: 1;
+        }
+        .slider-text {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+        }
+        .light-text, .dark-text {
+            transition: opacity 0.3s;
+        }
+        .dark-mode .light-text {
+            opacity: 0.5;
+        }
+        .light-text {
+            opacity: 0.5;
+        }
+        .dark-mode .dark-text {
+            opacity: 1;
+        }
+        .dark-text {
+            opacity: 0.5;
+        }
+        input:checked + .slider:before {
+            transform: translateX(52px);
+        }
+        .progress-container {
+            background: var(--progress-bg);
+            border-radius: 5px;
+            margin-bottom: 20px;
+            position: relative;
+            height: 10px;
+            transition: background-color 0.3s;
+        }
+        .progress-bar {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.3s ease, background-color 0.3s;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: var(--header-color);
+            transition: color 0.3s;
+        }
+        .question {
+            background: var(--question-bg);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: background-color 0.3s;
+        }
+        .question-number {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .options {
+            display: grid;
+            grid-gap: 10px;
+        }
+        .option {
+            padding: 12px 15px;
+            background: var(--option-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option:hover {
+            background: var(--option-hover);
+            border-color: var(--primary-color);
+        }
+        .option.selected {
+            background: var(--option-selected);
+            border-color: var(--primary-color);
+        }
+        .option.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+        }
+        .option.incorrect {
+            background: var(--incorrect-bg);
+            border-color: var(--incorrect-border);
+        }
+        .feedback {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+        .feedback.correct {
+            background: var(--correct-bg);
+            color: var(--text-color);
+            border: 1px solid var(--correct-border);
+            display: block;
+        }
+        .feedback.incorrect {
+            background: var(--incorrect-bg);
+            color: var(--text-color);
+            border: 1px solid var(--incorrect-border);
+            display: block;
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        button {
+            padding: 10px 20px;
+            background: var(--button-bg);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: var(--button-hover);
+        }
+        button:disabled {
+            background: var(--button-disabled);
+            cursor: not-allowed;
+        }
+        .results {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        .score {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--header-color);
+        }
+        .score-value {
+            font-size: 48px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        .restart-btn {
+            margin-top: 20px;
+            background: var(--restart-bg);
+        }
+        .restart-btn:hover {
+            background: var(--restart-hover);
+        }
+        .review-btn {
+            margin-top: 20px;
+            background: var(--review-bg);
+        }
+        .review-btn:hover {
+            background: var(--review-hover);
+        }
+        .review-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--question-bg);
+            border-radius: 8px;
+            display: none;
+        }
+        .review-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--header-color);
+            text-align: center;
+        }
+        .review-question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 4px solid var(--incorrect-border);
+            background: var(--container-bg);
+            border-radius: 4px;
+        }
+        .review-question-number {
+            font-weight: bold;
+            color: var(--incorrect-border);
+            margin-bottom: 8px;
+        }
+        .review-question-text {
+            margin-bottom: 10px;
+        }
+        .review-answer {
+            margin-top: 8px;
+            font-weight: bold;
+        }
+        .review-correct {
+            color: var(--correct-border);
+        }
+        .review-explanation {
+            margin-top: 5px;
+            font-style: italic;
+            color: var(--secondary-text);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MCQs on Human Genetics Lecture No. 3 Quiz</h1>
+            <p class="author">Dr. Samy Salem</p>
+            <p class="description">Test your knowledge of Human Genetics Lecture No. 3</p>
+            <div class="theme-toggle">
+                <label class="switch">
+                    <input type="checkbox" id="dark-mode-toggle">
+                    <span class="slider">
+                        <div class="slider-text">
+                            <span class="light-text">Light</span>
+                            <span class="dark-text">Dark</span>
+                        </div>
+                    </span>
+                </label>
+            </div>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="stats">
+            <div>Question: <span id="current-question">1</span>/<span id="total-questions">30</span></div>
+            <div>Score: <span id="score">0</span>/<span id="total-score">30</span></div>
+        </div>
+
+        <div id="quiz-container">
+            <!-- Questions will be inserted here by JavaScript -->
+        </div>
+
+        <div class="navigation">
+            <button id="prev-btn" disabled>Previous</button>
+            <button id="next-btn">Next</button>
+        </div>
+
+        <div id="results" class="results">
+            <div class="score">Your Score: <span class="score-value" id="final-score">0</span>/30</div>
+            <p id="performance-message"></p>
+            <button class="restart-btn" id="restart-btn">Restart Quiz</button>
+            <button class="review-btn" id="review-btn">Review Incorrect Answers</button>
+        </div>
+
+        <div id="review-section" class="review-section">
+            <h2 class="review-title">Questions Answered Incorrectly</h2>
+            <div id="incorrect-questions-list"></div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data (all 30 questions from the PDF)
+        const quizData = [
+            {
+                question: "When do cells usually initiate division?",
+                options: [
+                    "When they have halved in volume",
+                    "When they have doubled in volume",
+                    "Only when neighboring cells die",
+                    "At a fixed time interval regardless of size"
+                ],
+                answer: 1,
+                explanation: "When they have doubled in volume (Page 4)"
+            },
+            {
+                question: "During which phases does cell cycle arrest primarily occur to avoid critical errors?",
+                options: [
+                    "S or M phase",
+                    "G1 or G2",
+                    "G0 only",
+                    "Metaphase only"
+                ],
+                answer: 1,
+                explanation: "G1 or G2 (Page 4)"
+            },
+            {
+                question: "What is the role of external signals in cell cycle control?",
+                options: [
+                    "They indicate whether it is the time to divide.",
+                    "They decide if the cell is internally ready to divide.",
+                    "They directly repair DNA damage.",
+                    "They control the expression of telomerase."
+                ],
+                answer: 0,
+                explanation: "They indicate whether it is the time to divide. (Page 5)"
+            },
+            {
+                question: "What is the definition of 'signal transduction'?",
+                options: [
+                    "The creation of a signal molecule outside the cell.",
+                    "The division of a cell into two daughter cells.",
+                    "The process by which a signal is converted to a functional change within the cell.",
+                    "The replication of DNA during the S phase."
+                ],
+                answer: 2,
+                explanation: "The process by which a signal is converted to a functional change within the cell. (Page 8)"
+            },
+            {
+                question: "What is the primary function of cell cycle checkpoints?",
+                options: [
+                    "To prevent entry into the next phase until the preceding phase's events are completed",
+                    "To speed up the cell cycle",
+                    "To ensure the cell always divides",
+                    "To degrade cyclins immediately"
+                ],
+                answer: 0,
+                explanation: "To prevent entry into the next phase until the preceding phase's events are completed (Page 10)"
+            },
+            {
+                question: "If genome damage is detected at a checkpoint, what are the two potential outcomes?",
+                options: [
+                    "Immediate division or mutation",
+                    "Repair is made or the cell is instructed to die by apoptosis",
+                    "Permanent arrest in G0 or immediate mitosis",
+                    "Transformation into a stem cell or necrosis"
+                ],
+                answer: 1,
+                explanation: "Repair is made or the cell is instructed to die by apoptosis (Page 10)"
+            },
+            {
+                question: "Which checkpoint is known as the 'DNA damage checkpoint'?",
+                options: [
+                    "G2/M checkpoint",
+                    "Metaphase checkpoint",
+                    "S checkpoint",
+                    "G0 checkpoint"
+                ],
+                answer: 2,
+                explanation: "S checkpoint (Page 11)"
+            },
+            {
+                question: "To pass the G2 checkpoint, which condition must be met?",
+                options: [
+                    "All chromosomes must be attached to the mitotic spindle.",
+                    "Chromosome replication must be successfully completed.",
+                    "Growth factors must be present.",
+                    "None of the above"
+                ],
+                answer: 1,
+                explanation: "Chromosome replication must be successfully completed. (Page 11)"
+            },
+            {
+                question: "The metaphase checkpoint, or 'spindle assembly checkpoint,' ensures what?",
+                options: [
+                    "Cell size is adequate",
+                    "DNA replication is complete",
+                    "Telomeres are sufficiently long",
+                    "All chromosomes are attached to the mitotic spindle"
+                ],
+                answer: 3,
+                explanation: "All chromosomes are attached to the mitotic spindle (Page 11)"
+            },
+            {
+                question: "Which of the following is NOT a criterion for passing the G1 checkpoint?",
+                options: [
+                    "Cell size is adequate",
+                    "Nutrient availability is sufficient",
+                    "Growth factors are present",
+                    "Telomerase enzyme is expressed"
+                ],
+                answer: 3,
+                explanation: "Telomerase enzyme is expressed (Page 11)"
+            },
+            {
+                question: "What is the defining characteristic of cyclins?",
+                options: [
+                    "Their levels remain constant throughout the cell cycle.",
+                    "They are enzymes that phosphorylate CDKs.",
+                    "Their level oscillates during the cell cycle.",
+                    "They are only active during apoptosis."
+                ],
+                answer: 2,
+                explanation: "Their level oscillates during the cell cycle. (Page 13)"
+            },
+            {
+                question: "Cyclin-dependent kinases (CDKs) are only functional when:",
+                options: [
+                    "They are bound to telomeres.",
+                    "They are phosphorylated by p53.",
+                    "They combine with a cyclin.",
+                    "The cell is in the G0 phase."
+                ],
+                answer: 2,
+                explanation: "They combine with a cyclin. (Page 14)"
+            },
+            {
+                question: "Why is the p53 gene referred to as the 'guardian of the genome'?",
+                options: [
+                    "It directly repairs DNA damage.",
+                    "It controls the expression of genes involved in DNA repair and can induce apoptosis.",
+                    "It promotes cell division under stress.",
+                    "It encodes for telomerase enzyme."
+                ],
+                answer: 1,
+                explanation: "It controls the expression of genes involved in DNA repair and can induce apoptosis. (Page 17)"
+            },
+            {
+                question: "Upon DNA damage, what is the role of phosphorylated p53?",
+                options: [
+                    "It induces G1 arrest to allow for DNA repair.",
+                    "It immediately triggers cell division.",
+                    "It degrades all cyclins in the cell.",
+                    "It inactivates all CDKs."
+                ],
+                answer: 0,
+                explanation: "It induces G1 arrest to allow for DNA repair. (Page 17)"
+            },
+            {
+                question: "What is the significance of the loss of the P53 gene in human cancers?",
+                options: [
+                    "It is very rare and found in only one type of cancer.",
+                    "It is found in over half of human malignant cells.",
+                    "It makes cancer cells more susceptible to apoptosis.",
+                    "It results in longer telomeres."
+                ],
+                answer: 1,
+                explanation: "It is found in over half of human malignant cells. (Page 18)"
+            },
+            {
+                question: "On which chromosome is the RB1 gene located?",
+                options: [
+                    "Chromosome 17",
+                    "Chromosome 13",
+                    "Chromosome 5",
+                    "Chromosome 21"
+                ],
+                answer: 1,
+                explanation: "Chromosome 13 (Page 19)"
+            },
+            {
+                question: "In its active state, what is the function of the RB1 protein?",
+                options: [
+                    "It releases E2F to promote cell cycle progression.",
+                    "It directly synthesizes DNA.",
+                    "It acts as a transcription factor for cyclin B.",
+                    "It forms a complex with E2F, inhibiting its action."
+                ],
+                answer: 3,
+                explanation: "It forms a complex with E2F, inhibiting its action. (Page 19)"
+            },
+            {
+                question: "What happens when RB protein is phosphorylated by CDK?",
+                options: [
+                    "It triggers apoptosis.",
+                    "It binds more tightly to E2F.",
+                    "It releases E2F, which then promotes the expression of cell cycle proteins.",
+                    "It degrades cyclin D."
+                ],
+                answer: 2,
+                explanation: "It releases E2F, which then promotes the expression of cell cycle proteins. (Page 19)"
+            },
+            {
+                question: "E2F protein is a transcription factor that causes the expression of which cyclin?",
+                options: [
+                    "Cyclin B",
+                    "Cyclin D",
+                    "Cyclin A",
+                    "Cyclin E"
+                ],
+                answer: 2,
+                explanation: "Cyclin A (Page 19)"
+            },
+            {
+                question: "What is the primary function of BRCA1 and BRCA2 genes?",
+                options: [
+                    "They are oncogenes that stimulate division.",
+                    "They are DNA repair genes.",
+                    "They code for telomerase enzyme.",
+                    "They inhibit the G1/S checkpoint."
+                ],
+                answer: 1,
+                explanation: "They are DNA repair genes. (Page 20)"
+            },
+            {
+                question: "A mutation in the BRCA1 gene is responsible for what percentage of familial breast cancer?",
+                options: [
+                    "10-20%",
+                    "25-40%",
+                    "50-70%",
+                    "80-90%"
+                ],
+                answer: 2,
+                explanation: "50-70% (Page 20)"
+            },
+            {
+                question: "What is the specific DNA nucleotide sequence repeated in human telomeres?",
+                options: [
+                    "AATTCC",
+                    "CGGGTT",
+                    "TTAGGG",
+                    "GATATC"
+                ],
+                answer: 2,
+                explanation: "TTAGGG (Page 22)"
+            },
+            {
+                question: "What is the primary role of telomeres?",
+                options: [
+                    "To regulate cell life span and chromosome integrity",
+                    "To code for essential housekeeping proteins",
+                    "To act as origins of replication",
+                    "To anchor the spindle fibers during mitosis"
+                ],
+                answer: 0,
+                explanation: "To regulate cell life span and chromosome integrity (Page 22)"
+            },
+            {
+                question: "In normal somatic cells, what happens to telomeres with each cell division?",
+                options: [
+                    "They gain 50-200 base pairs.",
+                    "They remain the same length.",
+                    "They lose 50-200 base pairs and shorten.",
+                    "They are instantly rebuilt by DNA polymerase."
+                ],
+                answer: 2,
+                explanation: "They lose 50-200 base pairs and shorten. (Page 23)"
+            },
+            {
+                question: "After approximately how many divisions do normal somatic cells undergo senescence due to critical telomere loss?",
+                options: [
+                    "10",
+                    "25",
+                    "50",
+                    "100"
+                ],
+                answer: 2,
+                explanation: "50 (Page 23)"
+            },
+            {
+                question: "Which enzyme is responsible for maintaining telomere length?",
+                options: [
+                    "DNA Polymerase",
+                    "Helicase",
+                    "Telomerase",
+                    "Ligase"
+                ],
+                answer: 2,
+                explanation: "Telomerase (Page 25)"
+            },
+            {
+                question: "In which types of cells is the telomerase enzyme typically expressed?",
+                options: [
+                    "Only in cancer cells",
+                    "In all somatic cells",
+                    "Only in senescent cells",
+                    "In stem cells, germ cells, and embryonic cells"
+                ],
+                answer: 3,
+                explanation: "In stem cells, germ cells, and embryonic cells (Page 25)"
+            },
+            {
+                question: "Which of the following is NOT a mechanism leading to neoplasia?",
+                options: [
+                    "Dysfunction of checkpoints",
+                    "Increased efficiency of DNA repair genes",
+                    "Dysregulation of genes (oncogenes, tumor suppressors)",
+                    "Altered signal transduction"
+                ],
+                answer: 1,
+                explanation: "Increased efficiency of DNA repair genes (Page 28)"
+            },
+            {
+                question: "The dysregulation of which category of genes, when mutated, can lead to uncontrolled cell growth?",
+                options: [
+                    "Telomerase genes",
+                    "Structural genes",
+                    "Oncogenes",
+                    "Apoptotic genes only"
+                ],
+                answer: 2,
+                explanation: "Oncogenes (Page 28)"
+            },
+            {
+                question: "A tumor suppressor gene like RB1, when functioning normally, helps to prevent cancer by:",
+                options: [
+                    "Inhibiting the cell cycle progression.",
+                    "Promoting rapid cell division.",
+                    "Causing immediate apoptosis upon any stress.",
+                    "Lengthening telomeres indefinitely."
+                ],
+                answer: 0,
+                explanation: "Inhibiting the cell cycle progression. (Page 19, 28)"
+            }
+        ];
+
+        // Quiz state variables
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let incorrectQuestions = [];
+
+        // DOM elements
+        const quizContainer = document.getElementById('quiz-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const currentQuestionEl = document.getElementById('current-question');
+        const totalQuestionsEl = document.getElementById('total-questions');
+        const scoreEl = document.getElementById('score');
+        const totalScoreEl = document.getElementById('total-score');
+        const resultsContainer = document.getElementById('results');
+        const finalScoreEl = document.getElementById('final-score');
+        const performanceMessageEl = document.getElementById('performance-message');
+        const restartBtn = document.getElementById('restart-btn');
+        const reviewBtn = document.getElementById('review-btn');
+        const reviewSection = document.getElementById('review-section');
+        const incorrectQuestionsList = document.getElementById('incorrect-questions-list');
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        const lightText = document.querySelector('.light-text');
+        const darkText = document.querySelector('.dark-text');
+
+        // Initialize quiz
+        function initQuiz() {
+            totalQuestionsEl.textContent = quizData.length;
+            totalScoreEl.textContent = quizData.length;
+            showQuestion();
+            updateProgressBar();
+            
+            // Initialize dark mode based on system preference
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.body.classList.add('dark-mode');
+                darkModeToggle.checked = true;
+                updateToggleText(true);
+            } else {
+                updateToggleText(false);
+            }
+            
+            // Event listeners
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            restartBtn.addEventListener('click', restartQuiz);
+            reviewBtn.addEventListener('click', showIncorrectQuestions);
+            darkModeToggle.addEventListener('change', toggleDarkMode);
+        }
+
+        // Toggle dark mode
+        function toggleDarkMode() {
+            const isDarkMode = darkModeToggle.checked;
+            document.body.classList.toggle('dark-mode', isDarkMode);
+            updateToggleText(isDarkMode);
+        }
+
+        // Update toggle text opacity
+        function updateToggleText(isDarkMode) {
+            if (isDarkMode) {
+                lightText.style.opacity = '0.5';
+                darkText.style.opacity = '1';
+            } else {
+                lightText.style.opacity = '1';
+                darkText.style.opacity = '0.5';
+            }
+        }
+
+        // Show current question
+        function showQuestion() {
+            currentQuestionEl.textContent = currentQuestion + 1;
+            scoreEl.textContent = score;
+            
+            const question = quizData[currentQuestion];
+            let optionsHTML = '';
+            
+            question.options.forEach((option, index) => {
+                let optionClass = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionClass += ' selected';
+                    if (index === question.answer) {
+                        optionClass += ' correct';
+                    } else {
+                        optionClass += ' incorrect';
+                    }
+                }
+                
+                optionsHTML += `
+                    <div class="${optionClass}" data-index="${index}">
+                        ${String.fromCharCode(65 + index)}) ${option}
+                    </div>
+                `;
+            });
+            
+            let feedbackHTML = '';
+            if (userAnswers[currentQuestion] !== null) {
+                const isCorrect = userAnswers[currentQuestion] === question.answer;
+                feedbackHTML = `
+                    <div class="feedback ${isCorrect ? 'correct' : 'incorrect'}">
+                        ${isCorrect ? '✓ Correct!' : '✗ Incorrect!'} 
+                        ${!isCorrect ? `Correct answer: ${String.fromCharCode(65 + question.answer)}) ${question.options[question.answer]}` : ''}
+                        <br><br>Explanation: ${question.explanation}
+                    </div>
+                `;
+            }
+            
+            quizContainer.innerHTML = `
+                <div class="question">
+                    <div class="question-number">Question ${currentQuestion + 1}/${quizData.length}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">${optionsHTML}</div>
+                    ${feedbackHTML}
+                </div>
+            `;
+            
+            // Add event listeners to options
+            const optionElements = quizContainer.querySelectorAll('.option');
+            optionElements.forEach(option => {
+                option.addEventListener('click', selectOption);
+            });
+            
+            // Update navigation buttons
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.textContent = currentQuestion === quizData.length - 1 ? 'Finish Quiz' : 'Next';
+        }
+
+        // Select an option
+        function selectOption(e) {
+            if (userAnswers[currentQuestion] !== null) return; // Already answered
+            
+            const selectedOption = e.currentTarget;
+            const selectedIndex = parseInt(selectedOption.dataset.index);
+            
+            userAnswers[currentQuestion] = selectedIndex;
+            
+            // Check if answer is correct
+            if (selectedIndex === quizData[currentQuestion].answer) {
+                score++;
+                scoreEl.textContent = score;
+            } else {
+                // Add to incorrect questions list
+                incorrectQuestions.push({
+                    question: quizData[currentQuestion].question,
+                    userAnswer: selectedIndex,
+                    correctAnswer: quizData[currentQuestion].answer,
+                    options: quizData[currentQuestion].options,
+                    explanation: quizData[currentQuestion].explanation,
+                    questionNumber: currentQuestion + 1
+                });
+            }
+            
+            showQuestion();
+            updateProgressBar();
+        }
+
+        // Show next question
+        function showNextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Show previous question
+        function showPreviousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // Show results
+        function showResults() {
+            quizContainer.style.display = 'none';
+            document.querySelector('.navigation').style.display = 'none';
+            document.querySelector('.progress-container').style.display = 'none';
+            document.querySelector('.stats').style.display = 'none';
+            
+            finalScoreEl.textContent = score;
+            
+            // Performance message
+            const percentage = (score / quizData.length) * 100;
+            let message = '';
+            if (percentage >= 80) {
+                message = 'Excellent! You have a strong understanding of Human Genetics Lecture No. 3.';
+            } else if (percentage >= 60) {
+                message = 'Good job! You have a solid grasp of the material.';
+            } else if (percentage >= 40) {
+                message = 'Not bad! Review the material and try again.';
+            } else {
+                message = 'Keep studying! Review the lectures and try again.';
+            }
+            
+            performanceMessageEl.textContent = message;
+            resultsContainer.style.display = 'block';
+            
+            // Show review button only if there are incorrect answers
+            if (incorrectQuestions.length > 0) {
+                reviewBtn.style.display = 'inline-block';
+            } else {
+                reviewBtn.style.display = 'none';
+            }
+        }
+
+        // Show incorrect questions
+        function showIncorrectQuestions() {
+            resultsContainer.style.display = 'none';
+            reviewSection.style.display = 'block';
+            
+            let incorrectHTML = '';
+            incorrectQuestions.forEach((item, index) => {
+                incorrectHTML += `
+                    <div class="review-question">
+                        <div class="review-question-number">Question ${item.questionNumber}</div>
+                        <div class="review-question-text">${item.question}</div>
+                        <div>Your answer: ${String.fromCharCode(65 + item.userAnswer)}) ${item.options[item.userAnswer]}</div>
+                        <div class="review-answer review-correct">Correct answer: ${String.fromCharCode(65 + item.correctAnswer)}) ${item.options[item.correctAnswer]}</div>
+                        <div class="review-explanation">${item.explanation}</div>
+                    </div>
+                `;
+            });
+            
+            incorrectQuestionsList.innerHTML = incorrectHTML;
+        }
+
+        // Restart quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            incorrectQuestions = [];
+            
+            quizContainer.style.display = 'block';
+            document.querySelector('.navigation').style.display = 'flex';
+            document.querySelector('.progress-container').style.display = 'block';
+            document.querySelector('.stats').style.display = 'flex';
+            resultsContainer.style.display = 'none';
+            reviewSection.style.display = 'none';
+            
+            showQuestion();
+            updateProgressBar();
+        }
+
+        // Initialize the quiz when the page loads
+        window.addEventListener('load', initQuiz);
+    </script>
+</body>
+</html>

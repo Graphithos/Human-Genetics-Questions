@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQs on Human Genetics Lecture No. 7 Quiz</title>
+    <style>
+        :root {
+            --bg-color: #f5f7fa;
+            --container-bg: white;
+            --text-color: #333;
+            --border-color: #ddd;
+            --primary-color: #3498db;
+            --header-color: #2c3e50;
+            --secondary-text: #7f8c8d;
+            --progress-bg: #ecf0f1;
+            --question-bg: #f8f9fa;
+            --option-bg: #fff;
+            --option-hover: #f1f8ff;
+            --option-selected: #d1ecf1;
+            --correct-bg: #d4edda;
+            --correct-border: #28a745;
+            --incorrect-bg: #f8d7da;
+            --incorrect-border: #dc3545;
+            --button-bg: #3498db;
+            --button-hover: #2980b9;
+            --button-disabled: #bdc3c7;
+            --restart-bg: #2ecc71;
+            --restart-hover: #27ae60;
+            --review-bg: #f39c12;
+            --review-hover: #e67e22;
+            --toggle-bg: #ecf0f1;
+            --toggle-slider: white;
+            --toggle-text: #7f8c8d;
+        }
+
+        .dark-mode {
+            --bg-color: #1a1a2e;
+            --container-bg: #16213e;
+            --text-color: #e6e6e6;
+            --border-color: #394867;
+            --primary-color: #4cc9f0;
+            --header-color: #e6e6e6;
+            --secondary-text: #a9a9a9;
+            --progress-bg: #394867;
+            --question-bg: #1f4068;
+            --option-bg: #16213e;
+            --option-hover: #1f4068;
+            --option-selected: #1f4068;
+            --correct-bg: #2d5a2d;
+            --correct-border: #4caf50;
+            --incorrect-bg: #5a2d2d;
+            --incorrect-border: #f44336;
+            --button-bg: #4cc9f0;
+            --button-hover: #3aa8d0;
+            --button-disabled: #5d6d7e;
+            --restart-bg: #2ecc71;
+            --restart-hover: #27ae60;
+            --review-bg: #f39c12;
+            --review-hover: #e67e22;
+            --toggle-bg: #394867;
+            --toggle-slider: #4cc9f0;
+            --toggle-text: #e6e6e6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+            position: relative;
+        }
+        h1 {
+            color: var(--header-color);
+            margin-bottom: 5px;
+            font-size: 24px;
+            transition: color 0.3s;
+        }
+        .author {
+            color: var(--secondary-text);
+            font-style: italic;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .description {
+            color: var(--secondary-text);
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+        .theme-toggle {
+            position: absolute;
+            top: 35px; /* Adjusted to align with author name */
+            right: 0;
+            display: flex;
+            align-items: center;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 120px;
+            height: 34px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--toggle-bg);
+            transition: .4s;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--toggle-text);
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 60px;
+            left: 4px;
+            bottom: 4px;
+            background-color: var(--toggle-slider);
+            transition: .4s;
+            border-radius: 34px;
+            z-index: 1;
+        }
+        .slider-text {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+        }
+        .light-text, .dark-text {
+            transition: opacity 0.3s;
+        }
+        .dark-mode .light-text {
+            opacity: 0.5;
+        }
+        .light-text {
+            opacity: 0.5;
+        }
+        .dark-mode .dark-text {
+            opacity: 1;
+        }
+        .dark-text {
+            opacity: 0.5;
+        }
+        input:checked + .slider:before {
+            transform: translateX(52px);
+        }
+        .progress-container {
+            background: var(--progress-bg);
+            border-radius: 5px;
+            margin-bottom: 20px;
+            position: relative;
+            height: 10px;
+            transition: background-color 0.3s;
+        }
+        .progress-bar {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.3s ease, background-color 0.3s;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: var(--header-color);
+            transition: color 0.3s;
+        }
+        .question {
+            background: var(--question-bg);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: background-color 0.3s;
+        }
+        .question-number {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .options {
+            display: grid;
+            grid-gap: 10px;
+        }
+        .option {
+            padding: 12px 15px;
+            background: var(--option-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option:hover {
+            background: var(--option-hover);
+            border-color: var(--primary-color);
+        }
+        .option.selected {
+            background: var(--option-selected);
+            border-color: var(--primary-color);
+        }
+        .option.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+        }
+        .option.incorrect {
+            background: var(--incorrect-bg);
+            border-color: var(--incorrect-border);
+        }
+        .feedback {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+        .feedback.correct {
+            background: var(--correct-bg);
+            color: var(--text-color);
+            border: 1px solid var(--correct-border);
+            display: block;
+        }
+        .feedback.incorrect {
+            background: var(--incorrect-bg);
+            color: var(--text-color);
+            border: 1px solid var(--incorrect-border);
+            display: block;
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        button {
+            padding: 10px 20px;
+            background: var(--button-bg);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: var(--button-hover);
+        }
+        button:disabled {
+            background: var(--button-disabled);
+            cursor: not-allowed;
+        }
+        .results {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        .score {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--header-color);
+        }
+        .score-value {
+            font-size: 48px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        .restart-btn {
+            margin-top: 20px;
+            background: var(--restart-bg);
+        }
+        .restart-btn:hover {
+            background: var(--restart-hover);
+        }
+        .review-btn {
+            margin-top: 20px;
+            background: var(--review-bg);
+        }
+        .review-btn:hover {
+            background: var(--review-hover);
+        }
+        .review-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--question-bg);
+            border-radius: 8px;
+            display: none;
+        }
+        .review-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--header-color);
+            text-align: center;
+        }
+        .review-question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 4px solid var(--incorrect-border);
+            background: var(--container-bg);
+            border-radius: 4px;
+        }
+        .review-question-number {
+            font-weight: bold;
+            color: var(--incorrect-border);
+            margin-bottom: 8px;
+        }
+        .review-question-text {
+            margin-bottom: 10px;
+        }
+        .review-answer {
+            margin-top: 8px;
+            font-weight: bold;
+        }
+        .review-correct {
+            color: var(--correct-border);
+        }
+        .review-explanation {
+            margin-top: 5px;
+            font-style: italic;
+            color: var(--secondary-text);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MCQs on Human Genetics Lecture No. 7 Quiz</h1>
+            <p class="author">Dr. Samy Salem</p>
+            <p class="description">Test your knowledge of Human Genetics - Genetic Variation and Mutations</p>
+            <div class="theme-toggle">
+                <label class="switch">
+                    <input type="checkbox" id="dark-mode-toggle">
+                    <span class="slider">
+                        <div class="slider-text">
+                            <span class="light-text">Light</span>
+                            <span class="dark-text">Dark</span>
+                        </div>
+                    </span>
+                </label>
+            </div>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="stats">
+            <div>Question: <span id="current-question">1</span>/<span id="total-questions">25</span></div>
+            <div>Score: <span id="score">0</span>/<span id="total-score">25</span></div>
+        </div>
+
+        <div id="quiz-container">
+            <!-- Questions will be inserted here by JavaScript -->
+        </div>
+
+        <div class="navigation">
+            <button id="prev-btn" disabled>Previous</button>
+            <button id="next-btn">Next</button>
+        </div>
+
+        <div id="results" class="results">
+            <div class="score">Your Score: <span class="score-value" id="final-score">0</span>/25</div>
+            <p id="performance-message"></p>
+            <button class="restart-btn" id="restart-btn">Restart Quiz</button>
+            <button class="review-btn" id="review-btn">Review Incorrect Answers</button>
+        </div>
+
+        <div id="review-section" class="review-section">
+            <h2 class="review-title">Questions Answered Incorrectly</h2>
+            <div id="incorrect-questions-list"></div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data (25 questions from the PDF)
+        const quizData = [
+            {
+                question: "What percentage of nuclear DNA sequence is typically identical between two unrelated individuals?",
+                options: [
+                    "95%",
+                    "98%",
+                    "99.5%",
+                    "99.9%"
+                ],
+                answer: 2,
+                explanation: "C) 99.5% (Page 3)"
+            },
+            {
+                question: "Constitutional genetic variation is defined as variation that is:",
+                options: [
+                    "Caused by changes occurring after birth and present only in specific tissues.",
+                    "Inherited and present within the genome of the organism at birth.",
+                    "Acquired through environmental exposure during adulthood.",
+                    "Only present in somatic cells and not in germline cells."
+                ],
+                answer: 1,
+                explanation: "B) Inherited and present within the genome of the organism at birth. (Page 4)"
+            },
+            {
+                question: "What is the term for genetic variation caused by changes occurring after birth throughout the life of an individual?",
+                options: [
+                    "Constitutional Variation",
+                    "Inherited Variation",
+                    "Post-Zygotic or Somatic Variation",
+                    "Germline Variation"
+                ],
+                answer: 2,
+                explanation: "C) Post-Zygotic or Somatic Variation (Page 4)"
+            },
+            {
+                question: "What is a key characteristic of somatic mutations?",
+                options: [
+                    "They are present in every cell of the body, including germline cells.",
+                    "They can be transmitted to offspring.",
+                    "They may cause adult-onset diseases like cancer but are not heritable.",
+                    "They always occur during the formation of gametes."
+                ],
+                answer: 2,
+                explanation: "C) They may cause adult-onset diseases like cancer but are not heritable. (Page 13)"
+            },
+            {
+                question: "Mutations occurring in which type of cell can be transmitted to future generations?",
+                options: [
+                    "Gonadal or germ cells",
+                    "Liver cells (hepatocytes)",
+                    "Skin cells (keratinocytes)",
+                    "Neurons"
+                ],
+                answer: 0,
+                explanation: "A) Gonadal or germ cells (Page 14)"
+            },
+            {
+                question: "What is the primary cause of spontaneous mutations?",
+                options: [
+                    "Exposure to industrial chemicals",
+                    "Errors in DNA replication and repair",
+                    "Viral infections",
+                    "Dietary nitrates"
+                ],
+                answer: 1,
+                explanation: "B) Errors in DNA replication and repair (Page 17)"
+            },
+            {
+                question: "Which of the following is a biological mutagen?",
+                options: [
+                    "X-Rays",
+                    "Helicobacter pylori bacteria",
+                    "Barbecuing (creating chemicals in food)",
+                    "Nitrate preservatives"
+                ],
+                answer: 1,
+                explanation: "B) Helicobacter pylori bacteria (Page 16)"
+            },
+            {
+                question: "What term describes a heritable, unstable element where the probability of a mutant phenotype depends on the number of copies of the mutation?",
+                options: [
+                    "Fixed Mutation",
+                    "Spontaneous Mutation",
+                    "Induced Mutation",
+                    "Dynamic Mutation"
+                ],
+                answer: 3,
+                explanation: "D) Dynamic Mutation (Page 19)"
+            },
+            {
+                question: "A point mutation specifically refers to:",
+                options: [
+                    "The insertion of thousands of base pairs.",
+                    "A change involving a single nucleotide.",
+                    "The deletion of an entire exon.",
+                    "A chromosomal translocation."
+                ],
+                answer: 1,
+                explanation: "B) A change involving a single nucleotide. (Page 22)"
+            },
+            {
+                question: "What is the term for a single nucleotide substitution where a pyrimidine is replaced by another pyrimidine (e.g., C to T)?",
+                options: [
+                    "Transition",
+                    "Transversion",
+                    "Inversion",
+                    "Translocation"
+                ],
+                answer: 0,
+                explanation: "A) Transition (Page 22)"
+            },
+            {
+                question: "What is the term for a single nucleotide substitution where a pyrimidine is replaced by a purine, or vice versa?",
+                options: [
+                    "Transition",
+                    "Insertion",
+                    "Deletion",
+                    "Transversion"
+                ],
+                answer: 3,
+                explanation: "D) Transversion (Page 22)"
+            },
+            {
+                question: "Which of the following is a non-coding sequence within a gene where a mutation could impact gene expression?",
+                options: [
+                    "Exon",
+                    "Open Reading Frame (ORF)",
+                    "Promoter",
+                    "Start codon"
+                ],
+                answer: 2,
+                explanation: "C) Promoter (Page 24, 25)"
+            },
+            {
+                question: "A mutation that changes a codon but does NOT change the amino acid specified is called a:",
+                options: [
+                    "Missense mutation",
+                    "Nonsense mutation",
+                    "Silent mutation",
+                    "Frameshift mutation"
+                ],
+                answer: 2,
+                explanation: "C) Silent mutation (Page 27)"
+            },
+            {
+                question: "Which type of point mutation changes a codon that specifies an amino acid into a STOP codon?",
+                options: [
+                    "Nonsense mutation",
+                    "Silent mutation",
+                    "Missense mutation",
+                    "Frameshift mutation"
+                ],
+                answer: 0,
+                explanation: "A) Nonsense mutation (Page 27, 29)"
+            },
+            {
+                question: "A mutation that changes one amino acid in the protein to a different amino acid is a:",
+                options: [
+                    "Silent mutation",
+                    "Missense mutation",
+                    "Nonsense mutation",
+                    "Frameshift mutation"
+                ],
+                answer: 1,
+                explanation: "B) Missense mutation (Page 27, 30)"
+            },
+            {
+                question: "What type of mutation results from the insertion or deletion of a number of nucleotides that is not a multiple of three?",
+                options: [
+                    "Silent mutation",
+                    "Missense mutation",
+                    "Nonsense mutation",
+                    "Frameshift mutation"
+                ],
+                answer: 3,
+                explanation: "D) Frameshift mutation (Page 27)"
+            },
+            {
+                question: "Why does a frameshift mutation often have severe consequences?",
+                options: [
+                    "It only changes one amino acid.",
+                    "It alters the reading frame, affecting all codons downstream of the mutation.",
+                    "It creates a premature stop codon immediately.",
+                    "It has no effect on the protein sequence."
+                ],
+                answer: 1,
+                explanation: "B) It alters the reading frame, affecting all codons downstream of the mutation. (Page 27)"
+            },
+            {
+                question: "A mutation that results in a protein with a new, abnormal function is best described as:",
+                options: [
+                    "A loss-of-function mutation",
+                    "A gain-of-function mutation",
+                    "A dominant negative mutation",
+                    "A silent mutation"
+                ],
+                answer: 1,
+                explanation: "B) A gain-of-function mutation (Page 34)"
+            },
+            {
+                question: "A mutation that completely abolishes the function of a protein (e.g., produces 0% activity from that allele) is called a:",
+                options: [
+                    "Gain-of-function mutation",
+                    "Dominant negative mutation",
+                    "Silent mutation",
+                    "Loss-of-function mutation"
+                ],
+                answer: 3,
+                explanation: "D) Loss-of-function mutation (Page 34, 36)"
+            },
+            {
+                question: "In a dominant negative mutation, how does the mutant protein cause its effect?",
+                options: [
+                    "It has no function but is harmless.",
+                    "It has enhanced function compared to the normal protein.",
+                    "It interacts with the normal protein and blocks or poisons its function.",
+                    "It is only expressed in somatic cells."
+                ],
+                answer: 2,
+                explanation: "C) It interacts with the normal protein and blocks or poisons its function. (Page 37)"
+            },
+            {
+                question: "Which of the following is a source of induced mutations?",
+                options: [
+                    "Errors by DNA polymerase during replication",
+                    "Spontaneous deamination of cytosine",
+                    "Exposure to mutagenic agents like chemicals or radiation",
+                    "Normal meiotic recombination"
+                ],
+                answer: 2,
+                explanation: "C) Exposure to mutagenic agents like chemicals or radiation (Page 15)"
+            },
+            {
+                question: "The individual genetic variability between humans is determined by approximately what percentage of their DNA sequence?",
+                options: [
+                    "0.1%",
+                    "0.5%",
+                    "1.0%",
+                    "5.0%"
+                ],
+                answer: 1,
+                explanation: "B) 0.5% (Page 3)"
+            },
+            {
+                question: "Which process is a normal dynamic source of DNA sequence variation (as opposed to a mutation)?",
+                options: [
+                    "Crossing over / Recombination",
+                    "Misincorporation of nucleotides by DNA polymerase",
+                    "Exposure to UV radiation",
+                    "Chemical modification of bases"
+                ],
+                answer: 0,
+                explanation: "A) Crossing over / Recombination (Page 7)"
+            },
+            {
+                question: "A mutation in the sequence signaling the addition of the poly-A tail (e.g., AAUAAA) would primarily affect:",
+                options: [
+                    "Transcription initiation",
+                    "Translation elongation",
+                    "mRNA stability and processing",
+                    "Protein folding"
+                ],
+                answer: 2,
+                explanation: "C) mRNA stability and processing (Page 24)"
+            },
+            {
+                question: "What is the ultimate consequence that links a DNA sequence change to an observable trait or disease?",
+                options: [
+                    "Change in chromosome number",
+                    "Change in protein function",
+                    "Change in cellular location",
+                    "Change in lipid composition"
+                ],
+                answer: 1,
+                explanation: "B) Change in protein function (Pages 21, 34)"
+            }
+        ];
+
+        // Quiz state variables
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let incorrectQuestions = [];
+
+        // DOM elements
+        const quizContainer = document.getElementById('quiz-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const currentQuestionEl = document.getElementById('current-question');
+        const totalQuestionsEl = document.getElementById('total-questions');
+        const scoreEl = document.getElementById('score');
+        const totalScoreEl = document.getElementById('total-score');
+        const resultsContainer = document.getElementById('results');
+        const finalScoreEl = document.getElementById('final-score');
+        const performanceMessageEl = document.getElementById('performance-message');
+        const restartBtn = document.getElementById('restart-btn');
+        const reviewBtn = document.getElementById('review-btn');
+        const reviewSection = document.getElementById('review-section');
+        const incorrectQuestionsList = document.getElementById('incorrect-questions-list');
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        const lightText = document.querySelector('.light-text');
+        const darkText = document.querySelector('.dark-text');
+
+        // Initialize quiz
+        function initQuiz() {
+            totalQuestionsEl.textContent = quizData.length;
+            totalScoreEl.textContent = quizData.length;
+            showQuestion();
+            updateProgressBar();
+            
+            // Initialize dark mode based on system preference
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.body.classList.add('dark-mode');
+                darkModeToggle.checked = true;
+                updateToggleText(true);
+            } else {
+                updateToggleText(false);
+            }
+            
+            // Event listeners
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            restartBtn.addEventListener('click', restartQuiz);
+            reviewBtn.addEventListener('click', showIncorrectQuestions);
+            darkModeToggle.addEventListener('change', toggleDarkMode);
+        }
+
+        // Toggle dark mode
+        function toggleDarkMode() {
+            const isDarkMode = darkModeToggle.checked;
+            document.body.classList.toggle('dark-mode', isDarkMode);
+            updateToggleText(isDarkMode);
+        }
+
+        // Update toggle text opacity
+        function updateToggleText(isDarkMode) {
+            if (isDarkMode) {
+                lightText.style.opacity = '0.5';
+                darkText.style.opacity = '1';
+            } else {
+                lightText.style.opacity = '1';
+                darkText.style.opacity = '0.5';
+            }
+        }
+
+        // Show current question
+        function showQuestion() {
+            currentQuestionEl.textContent = currentQuestion + 1;
+            scoreEl.textContent = score;
+            
+            const question = quizData[currentQuestion];
+            let optionsHTML = '';
+            
+            question.options.forEach((option, index) => {
+                let optionClass = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionClass += ' selected';
+                    if (index === question.answer) {
+                        optionClass += ' correct';
+                    } else {
+                        optionClass += ' incorrect';
+                    }
+                }
+                
+                optionsHTML += `
+                    <div class="${optionClass}" data-index="${index}">
+                        ${String.fromCharCode(65 + index)}) ${option}
+                    </div>
+                `;
+            });
+            
+            let feedbackHTML = '';
+            if (userAnswers[currentQuestion] !== null) {
+                const isCorrect = userAnswers[currentQuestion] === question.answer;
+                feedbackHTML = `
+                    <div class="feedback ${isCorrect ? 'correct' : 'incorrect'}">
+                        ${isCorrect ? '✓ Correct!' : '✗ Incorrect!'} 
+                        ${!isCorrect ? `Correct answer: ${String.fromCharCode(65 + question.answer)}) ${question.options[question.answer]}` : ''}
+                        <br><br>Explanation: ${question.explanation}
+                    </div>
+                `;
+            }
+            
+            quizContainer.innerHTML = `
+                <div class="question">
+                    <div class="question-number">Question ${currentQuestion + 1}/${quizData.length}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">${optionsHTML}</div>
+                    ${feedbackHTML}
+                </div>
+            `;
+            
+            // Add event listeners to options
+            const optionElements = quizContainer.querySelectorAll('.option');
+            optionElements.forEach(option => {
+                option.addEventListener('click', selectOption);
+            });
+            
+            // Update navigation buttons
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.textContent = currentQuestion === quizData.length - 1 ? 'Finish Quiz' : 'Next';
+        }
+
+        // Select an option
+        function selectOption(e) {
+            if (userAnswers[currentQuestion] !== null) return; // Already answered
+            
+            const selectedOption = e.currentTarget;
+            const selectedIndex = parseInt(selectedOption.dataset.index);
+            
+            userAnswers[currentQuestion] = selectedIndex;
+            
+            // Check if answer is correct
+            if (selectedIndex === quizData[currentQuestion].answer) {
+                score++;
+                scoreEl.textContent = score;
+            } else {
+                // Add to incorrect questions list
+                incorrectQuestions.push({
+                    question: quizData[currentQuestion].question,
+                    userAnswer: selectedIndex,
+                    correctAnswer: quizData[currentQuestion].answer,
+                    options: quizData[currentQuestion].options,
+                    explanation: quizData[currentQuestion].explanation,
+                    questionNumber: currentQuestion + 1
+                });
+            }
+            
+            showQuestion();
+            updateProgressBar();
+        }
+
+        // Show next question
+        function showNextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Show previous question
+        function showPreviousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // Show results
+        function showResults() {
+            quizContainer.style.display = 'none';
+            document.querySelector('.navigation').style.display = 'none';
+            document.querySelector('.progress-container').style.display = 'none';
+            document.querySelector('.stats').style.display = 'none';
+            
+            finalScoreEl.textContent = score;
+            
+            // Performance message
+            const percentage = (score / quizData.length) * 100;
+            let message = '';
+            if (percentage >= 80) {
+                message = 'Excellent! You have a strong understanding of Genetic Variation and Mutations.';
+            } else if (percentage >= 60) {
+                message = 'Good job! You have a solid grasp of the material.';
+            } else if (percentage >= 40) {
+                message = 'Not bad! Review the material and try again.';
+            } else {
+                message = 'Keep studying! Review the lectures and try again.';
+            }
+            
+            performanceMessageEl.textContent = message;
+            resultsContainer.style.display = 'block';
+            
+            // Show review button only if there are incorrect answers
+            if (incorrectQuestions.length > 0) {
+                reviewBtn.style.display = 'inline-block';
+            } else {
+                reviewBtn.style.display = 'none';
+            }
+        }
+
+        // Show incorrect questions
+        function showIncorrectQuestions() {
+            resultsContainer.style.display = 'none';
+            reviewSection.style.display = 'block';
+            
+            let incorrectHTML = '';
+            incorrectQuestions.forEach((item, index) => {
+                incorrectHTML += `
+                    <div class="review-question">
+                        <div class="review-question-number">Question ${item.questionNumber}</div>
+                        <div class="review-question-text">${item.question}</div>
+                        <div>Your answer: ${String.fromCharCode(65 + item.userAnswer)}) ${item.options[item.userAnswer]}</div>
+                        <div class="review-answer review-correct">Correct answer: ${String.fromCharCode(65 + item.correctAnswer)}) ${item.options[item.correctAnswer]}</div>
+                        <div class="review-explanation">${item.explanation}</div>
+                    </div>
+                `;
+            });
+            
+            incorrectQuestionsList.innerHTML = incorrectHTML;
+        }
+
+        // Restart quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            incorrectQuestions = [];
+            
+            quizContainer.style.display = 'block';
+            document.querySelector('.navigation').style.display = 'flex';
+            document.querySelector('.progress-container').style.display = 'block';
+            document.querySelector('.stats').style.display = 'flex';
+            resultsContainer.style.display = 'none';
+            reviewSection.style.display = 'none';
+            
+            showQuestion();
+            updateProgressBar();
+        }
+
+        // Initialize the quiz when the page loads
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>

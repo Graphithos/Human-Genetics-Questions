@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQs on Human Genetics Lecture No. 10 Quiz</title>
+    <style>
+        :root {
+            --bg-color: #f5f7fa;
+            --container-bg: white;
+            --text-color: #333;
+            --border-color: #ddd;
+            --primary-color: #3498db;
+            --header-color: #2c3e50;
+            --secondary-text: #7f8c8d;
+            --progress-bg: #ecf0f1;
+            --question-bg: #f8f9fa;
+            --option-bg: #fff;
+            --option-hover: #f1f8ff;
+            --option-selected: #d1ecf1;
+            --correct-bg: #d4edda;
+            --correct-border: #28a745;
+            --incorrect-bg: #f8d7da;
+            --incorrect-border: #dc3545;
+            --button-bg: #3498db;
+            --button-hover: #2980b9;
+            --button-disabled: #bdc3c7;
+            --restart-bg: #2ecc71;
+            --restart-hover: #27ae60;
+            --review-bg: #f39c12;
+            --review-hover: #e67e22;
+            --toggle-bg: #ecf0f1;
+            --toggle-slider: white;
+            --toggle-text: #7f8c8d;
+        }
+
+        .dark-mode {
+            --bg-color: #1a1a2e;
+            --container-bg: #16213e;
+            --text-color: #e6e6e6;
+            --border-color: #394867;
+            --primary-color: #4cc9f0;
+            --header-color: #e6e6e6;
+            --secondary-text: #a9a9a9;
+            --progress-bg: #394867;
+            --question-bg: #1f4068;
+            --option-bg: #16213e;
+            --option-hover: #1f4068;
+            --option-selected: #1f4068;
+            --correct-bg: #2d5a2d;
+            --correct-border: #4caf50;
+            --incorrect-bg: #5a2d2d;
+            --incorrect-border: #f44336;
+            --button-bg: #4cc9f0;
+            --button-hover: #3aa8d0;
+            --button-disabled: #5d6d7e;
+            --restart-bg: #2ecc71;
+            --restart-hover: #27ae60;
+            --review-bg: #f39c12;
+            --review-hover: #e67e22;
+            --toggle-bg: #394867;
+            --toggle-slider: #4cc9f0;
+            --toggle-text: #e6e6e6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+            position: relative;
+        }
+        h1 {
+            color: var(--header-color);
+            margin-bottom: 5px;
+            font-size: 24px;
+            transition: color 0.3s;
+        }
+        .author {
+            color: var(--secondary-text);
+            font-style: italic;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .description {
+            color: var(--secondary-text);
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+        .theme-toggle {
+            position: absolute;
+            top: 35px;
+            right: 0;
+            display: flex;
+            align-items: center;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 120px;
+            height: 34px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--toggle-bg);
+            transition: .4s;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--toggle-text);
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 60px;
+            left: 4px;
+            bottom: 4px;
+            background-color: var(--toggle-slider);
+            transition: .4s;
+            border-radius: 34px;
+            z-index: 1;
+        }
+        .slider-text {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+        }
+        .light-text, .dark-text {
+            transition: opacity 0.3s;
+        }
+        .dark-mode .light-text {
+            opacity: 0.5;
+        }
+        .light-text {
+            opacity: 0.5;
+        }
+        .dark-mode .dark-text {
+            opacity: 1;
+        }
+        .dark-text {
+            opacity: 0.5;
+        }
+        input:checked + .slider:before {
+            transform: translateX(52px);
+        }
+        .progress-container {
+            background: var(--progress-bg);
+            border-radius: 5px;
+            margin-bottom: 20px;
+            position: relative;
+            height: 10px;
+            transition: background-color 0.3s;
+        }
+        .progress-bar {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.3s ease, background-color 0.3s;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: var(--header-color);
+            transition: color 0.3s;
+        }
+        .question {
+            background: var(--question-bg);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: background-color 0.3s;
+        }
+        .question-number {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .options {
+            display: grid;
+            grid-gap: 10px;
+        }
+        .option {
+            padding: 12px 15px;
+            background: var(--option-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option:hover {
+            background: var(--option-hover);
+            border-color: var(--primary-color);
+        }
+        .option.selected {
+            background: var(--option-selected);
+            border-color: var(--primary-color);
+        }
+        .option.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+        }
+        .option.incorrect {
+            background: var(--incorrect-bg);
+            border-color: var(--incorrect-border);
+        }
+        .feedback {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+        .feedback.correct {
+            background: var(--correct-bg);
+            color: var(--text-color);
+            border: 1px solid var(--correct-border);
+            display: block;
+        }
+        .feedback.incorrect {
+            background: var(--incorrect-bg);
+            color: var(--text-color);
+            border: 1px solid var(--incorrect-border);
+            display: block;
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        button {
+            padding: 10px 20px;
+            background: var(--button-bg);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: var(--button-hover);
+        }
+        button:disabled {
+            background: var(--button-disabled);
+            cursor: not-allowed;
+        }
+        .results {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        .score {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--header-color);
+        }
+        .score-value {
+            font-size: 48px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        .restart-btn {
+            margin-top: 20px;
+            background: var(--restart-bg);
+        }
+        .restart-btn:hover {
+            background: var(--restart-hover);
+        }
+        .review-btn {
+            margin-top: 20px;
+            background: var(--review-bg);
+        }
+        .review-btn:hover {
+            background: var(--review-hover);
+        }
+        .review-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--question-bg);
+            border-radius: 8px;
+            display: none;
+        }
+        .review-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--header-color);
+            text-align: center;
+        }
+        .review-question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 4px solid var(--incorrect-border);
+            background: var(--container-bg);
+            border-radius: 4px;
+        }
+        .review-question-number {
+            font-weight: bold;
+            color: var(--incorrect-border);
+            margin-bottom: 8px;
+        }
+        .review-question-text {
+            margin-bottom: 10px;
+        }
+        .review-answer {
+            margin-top: 8px;
+            font-weight: bold;
+        }
+        .review-correct {
+            color: var(--correct-border);
+        }
+        .review-explanation {
+            margin-top: 5px;
+            font-style: italic;
+            color: var(--secondary-text);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MCQs on Human Genetics Lecture No. 10 Quiz</h1>
+            <p class="author">Dr. Samy Salem</p>
+            <p class="description">Test your knowledge of Patterns of Inheritance in Human Genetics</p>
+            <div class="theme-toggle">
+                <label class="switch">
+                    <input type="checkbox" id="dark-mode-toggle">
+                    <span class="slider">
+                        <div class="slider-text">
+                            <span class="light-text">Light</span>
+                            <span class="dark-text">Dark</span>
+                        </div>
+                    </span>
+                </label>
+            </div>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="stats">
+            <div>Question: <span id="current-question">1</span>/<span id="total-questions">60</span></div>
+            <div>Score: <span id="score">0</span>/<span id="total-score">60</span></div>
+        </div>
+
+        <div id="quiz-container">
+            <!-- Questions will be inserted here by JavaScript -->
+        </div>
+
+        <div class="navigation">
+            <button id="prev-btn" disabled>Previous</button>
+            <button id="next-btn">Next</button>
+        </div>
+
+        <div id="results" class="results">
+            <div class="score">Your Score: <span class="score-value" id="final-score">0</span>/60</div>
+            <p id="performance-message"></p>
+            <button class="restart-btn" id="restart-btn">Restart Quiz</button>
+            <button class="review-btn" id="review-btn">Review Incorrect Answers</button>
+        </div>
+
+        <div id="review-section" class="review-section">
+            <h2 class="review-title">Questions Answered Incorrectly</h2>
+            <div id="incorrect-questions-list"></div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data (60 questions from the PDF)
+        const quizData = [
+            {
+                question: "How many chromosomes does a normal diploid human have?",
+                options: [
+                    "23",
+                    "46",
+                    "25,000",
+                    "22 pairs"
+                ],
+                answer: 1,
+                explanation: "B) 46 (Page 8)"
+            },
+            {
+                question: "Different versions of a gene found at the same locus on homologous chromosomes are called:",
+                options: [
+                    "Loci",
+                    "Genomes",
+                    "Alleles",
+                    "Chromatids"
+                ],
+                answer: 2,
+                explanation: "C) Alleles (Page 10)"
+            },
+            {
+                question: "A condition where an individual has two identical alleles at a given gene locus is termed:",
+                options: [
+                    "Heterozygous",
+                    "Hemizygous",
+                    "Homozygous",
+                    "Codominant"
+                ],
+                answer: 2,
+                explanation: "C) Homozygous (Page 10)"
+            },
+            {
+                question: "A condition where an individual has two different alleles at a given gene locus is termed:",
+                options: [
+                    "Homozygous",
+                    "Hemizygous",
+                    "Heterozygous",
+                    "Dominant"
+                ],
+                answer: 2,
+                explanation: "C) Heterozygous (Page 10)"
+            },
+            {
+                question: "What is the term for the state of a gene on the X chromosome in a male?",
+                options: [
+                    "Hemizygous",
+                    "Heterozygous",
+                    "Homozygous",
+                    "Nullizygous"
+                ],
+                answer: 0,
+                explanation: "A) Hemizygous (Page 10)"
+            },
+            {
+                question: "A trait that is expressed in both heterozygote and homozygote states is described as:",
+                options: [
+                    "Recessive",
+                    "Incompletely dominant",
+                    "Dominant",
+                    "None of the above"
+                ],
+                answer: 2,
+                explanation: "C) Dominant (Page 12)"
+            },
+            {
+                question: "In which inheritance pattern does the phenotype of AB blood group display features of both homozygotic states?",
+                options: [
+                    "Autosomal Dominant",
+                    "X-linked Recessive",
+                    "Mitochondrial",
+                    "Codominant"
+                ],
+                answer: 3,
+                explanation: "D) Codominant (Page 12)"
+            },
+            {
+                question: "A trait that is expressed only when an individual is homozygous for the mutant allele is described as:",
+                options: [
+                    "Dominant",
+                    "Codominant",
+                    "Sex-linked",
+                    "Recessive"
+                ],
+                answer: 3,
+                explanation: "D) Recessive (Page 12)"
+            },
+            {
+                question: "Who is considered the father of Genetics for his work on pea plants?",
+                options: [
+                    "Charles Darwin",
+                    "Gregor Mendel",
+                    "Hugo de Vries",
+                    "Francis Crick"
+                ],
+                answer: 1,
+                explanation: "B) Gregor Mendel (Page 13)"
+            },
+            {
+                question: "Mendel's Law of Segregation states that:",
+                options: [
+                    "Genes for different traits are inherited independently.",
+                    "Each inherited trait is defined by a gene pair, and offspring inherit one allele from each parent.",
+                    "Dominant alleles always mask recessive alleles.",
+                    "All genes are located on autosomes."
+                ],
+                answer: 1,
+                explanation: "B) Each inherited trait is defined by a gene pair, and offspring inherit one allele from each parent. (Page 14)"
+            },
+            {
+                question: "Mendel's Law of Independent Assortment states that:",
+                options: [
+                    "Genes are sorted into gametes randomly.",
+                    "The inheritance of one trait is dependent on the inheritance of another.",
+                    "Genes for different traits are sorted separately from one another.",
+                    "Alleles segregate during meiosis."
+                ],
+                answer: 2,
+                explanation: "C) Genes for different traits are sorted separately from one another. (Page 15)"
+            },
+            {
+                question: "In a family pedigree, how are generations typically identified?",
+                options: [
+                    "By Roman numerals (I, II, III)",
+                    "By Arabic numbers (1, 2, 3)",
+                    "By Greek letters (α, β, γ)",
+                    "By letters (A, B, C)"
+                ],
+                answer: 0,
+                explanation: "A) By Roman numerals (I, II, III) (Page 19)"
+            },
+            {
+                question: "In a family pedigree, how are individuals within a generation typically identified?",
+                options: [
+                    "By Roman numerals",
+                    "By Greek letters",
+                    "By Arabic numbers from left to right",
+                    "By letters from top to bottom"
+                ],
+                answer: 2,
+                explanation: "C) By Arabic numbers from left to right (Page 19)"
+            },
+            {
+                question: "In a pedigree, siblings are ordered from left to right according to:",
+                options: [
+                    "Alphabetical order",
+                    "Height",
+                    "Severity of phenotype",
+                    "Order of birth"
+                ],
+                answer: 3,
+                explanation: "D) Order of birth (Page 19)"
+            },
+            {
+                question: "In pedigree analysis, the individual through whom a family is first brought to attention is called the:",
+                options: [
+                    "Carrier",
+                    "Proband",
+                    "Consultant",
+                    "Propositus"
+                ],
+                answer: 1,
+                explanation: "B) Proband (Page 25)"
+            },
+            {
+                question: "Which of the following is NOT a characteristic feature of Autosomal Dominant inheritance?",
+                options: [
+                    "Vertical transmission without skipping generations.",
+                    "Males and females are equally affected.",
+                    "Phenotypically normal individuals can transmit the trait.",
+                    "Every affected individual has at least one affected parent."
+                ],
+                answer: 2,
+                explanation: "C) Phenotypically normal individuals can transmit the trait. (Page 35)"
+            },
+            {
+                question: "In Autosomal Dominant inheritance, male-to-male transmission:",
+                options: [
+                    "Does not occur",
+                    "Can occur",
+                    "Is the only mode of transmission",
+                    "Skips a generation"
+                ],
+                answer: 1,
+                explanation: "B) Can occur (Page 35)"
+            },
+            {
+                question: "In the genetic notation provided (A = disease allele, a = normal allele), what is the genotype of an affected individual in an Autosomal Dominant condition?",
+                options: [
+                    "aa",
+                    "AA or Aa",
+                    "Aa only",
+                    "AA only"
+                ],
+                answer: 1,
+                explanation: "B) AA or Aa (Page 36)"
+            },
+            {
+                question: "Which of the following is an example of an Autosomal Dominant disease?",
+                options: [
+                    "Huntington's Disease",
+                    "Cystic Fibrosis",
+                    "Sickle Cell Disease",
+                    "Duchenne Muscular Dystrophy"
+                ],
+                answer: 0,
+                explanation: "A) Huntington's Disease (Page 39)"
+            },
+            {
+                question: "Marfan syndrome is characterized as:",
+                options: [
+                    "A connective tissue disorder with tall stature and flexible joints.",
+                    "A metabolic disorder causing intellectual disability.",
+                    "A blood disorder causing anemia.",
+                    "A muscular disorder causing proximal weakness."
+                ],
+                answer: 0,
+                explanation: "A) A connective tissue disorder with tall stature and flexible joints. (Page 39)"
+            },
+            {
+                question: "Which of the following is a characteristic feature of Autosomal Recessive inheritance?",
+                options: [
+                    "An affected individual always has affected parents.",
+                    "Parental consanguinity is often found.",
+                    "Male-to-male transmission is not possible.",
+                    "The trait appears in every generation."
+                ],
+                answer: 1,
+                explanation: "B) Parental consanguinity is often found. (Page 40)"
+            },
+            {
+                question: "In Autosomal Recessive inheritance, if both parents are affected, what is the expected outcome for their children?",
+                options: [
+                    "All children will be unaffected.",
+                    "All children will be affected.",
+                    "50% of children will be affected.",
+                    "25% of children will be affected."
+                ],
+                answer: 1,
+                explanation: "B) All children will be affected. (Page 40)"
+            },
+            {
+                question: "In the genetic notation provided (A = normal allele, a = disease allele), what is the genotype of a carrier in an Autosomal Recessive condition?",
+                options: [
+                    "AA",
+                    "Aa",
+                    "aa",
+                    "aY"
+                ],
+                answer: 1,
+                explanation: "B) Aa (Page 42)"
+            },
+            {
+                question: "Which of the following is an example of an Autosomal Recessive disease?",
+                options: [
+                    "Huntington's Disease",
+                    "Marfan Syndrome",
+                    "Sickle Cell Disease",
+                    "Fragile X Syndrome"
+                ],
+                answer: 2,
+                explanation: "C) Sickle Cell Disease (Page 44)"
+            },
+            {
+                question: "Cystic Fibrosis is an example of which inheritance pattern?",
+                options: [
+                    "Autosomal Dominant",
+                    "Autosomal Recessive",
+                    "X-linked Dominant",
+                    "X-linked Recessive"
+                ],
+                answer: 1,
+                explanation: "B) Autosomal Recessive (Page 44)"
+            },
+            {
+                question: "The process that equalizes the expression of most X-linked genes in males and females is known as:",
+                options: [
+                    "Genomic Imprinting",
+                    "Non-disjunction",
+                    "Allelic Exclusion",
+                    "X-inactivation (Lyon Hypothesis)"
+                ],
+                answer: 3,
+                explanation: "D) X-inactivation (Lyon Hypothesis) (Page 47)"
+            },
+            {
+                question: "X-inactivation in normal females occurs:",
+                options: [
+                    "Only in somatic cells",
+                    "Early in embryonic development",
+                    "During puberty",
+                    "Randomly in each cell cycle"
+                ],
+                answer: 1,
+                explanation: "B) Early in embryonic development (Page 49)"
+            },
+            {
+                question: "The choice of which X chromosome is inactivated in a female cell is:",
+                options: [
+                    "Always the paternal X.",
+                    "Always the maternal X.",
+                    "Random and then fixed.",
+                    "Determined by the genes on the X."
+                ],
+                answer: 2,
+                explanation: "C) Random and then fixed. (Page 49)"
+            },
+            {
+                question: "Because of X-inactivation, every normal female is a:",
+                options: [
+                    "Chimera",
+                    "Mosaic of cell lines with different active X chromosomes",
+                    "Hemizygote for X-linked genes",
+                    "Homozygote for all X-linked genes"
+                ],
+                answer: 1,
+                explanation: "B) Mosaic of cell lines with different active X chromosomes (Page 49)"
+            },
+            {
+                question: "The inactive X chromosome is visible in the interphase nucleus as:",
+                options: [
+                    "A centrosome",
+                    "A nucleolus",
+                    "A Barr body (sex chromatin)",
+                    "A kinetochore"
+                ],
+                answer: 2,
+                explanation: "C) A Barr body (sex chromatin) (Page 50)"
+            },
+            {
+                question: "In X-linked Dominant inheritance, if the mother is affected, what is the risk for her sons?",
+                options: [
+                    "100% affected",
+                    "0% affected",
+                    "25% affected",
+                    "50% affected"
+                ],
+                answer: 3,
+                explanation: "D) 50% affected (Page 52)"
+            },
+            {
+                question: "In X-linked Dominant inheritance, if the father is affected, what is the outcome for his daughters?",
+                options: [
+                    "All daughters will be carriers.",
+                    "All daughters will be affected.",
+                    "50% of daughters will be affected.",
+                    "No daughters will be affected."
+                ],
+                answer: 1,
+                explanation: "B) All daughters will be affected. (Page 52)"
+            },
+            {
+                question: "A key feature distinguishing X-linked Dominant from Autosomal Dominant is:",
+                options: [
+                    "There is no male-to-male transmission.",
+                    "Male-to-male transmission can occur.",
+                    "It skips generations.",
+                    "It requires homozygous state for expression."
+                ],
+                answer: 0,
+                explanation: "A) There is no male-to-male transmission. (Page 52)"
+            },
+            {
+                question: "Which of the following is an example of an X-linked Dominant condition?",
+                options: [
+                    "Hemophilia A",
+                    "Duchenne Muscular Dystrophy",
+                    "X-linked Hypophosphatemia",
+                    "Fragile X Syndrome"
+                ],
+                answer: 2,
+                explanation: "C) X-linked Hypophosphatemia (Page 53)"
+            },
+            {
+                question: "In X-linked Recessive inheritance, if the mother is a carrier, what is the risk for her sons?",
+                options: [
+                    "100% affected",
+                    "50% affected",
+                    "50% carrier",
+                    "0% affected"
+                ],
+                answer: 1,
+                explanation: "B) 50% affected (Page 54)"
+            },
+            {
+                question: "In X-linked Recessive inheritance, if the mother is a carrier, what is the risk for her daughters?",
+                options: [
+                    "100% carriers",
+                    "50% carriers",
+                    "25% carriers",
+                    "0% carriers"
+                ],
+                answer: 1,
+                explanation: "B) 50% carriers (Page 54)"
+            },
+            {
+                question: "In X-linked Recessive inheritance, if the father is affected, what is the outcome for his sons?",
+                options: [
+                    "No sons will be affected.",
+                    "All sons will be affected.",
+                    "All sons will be carriers.",
+                    "50% of sons will be affected."
+                ],
+                answer: 0,
+                explanation: "A) No sons will be affected. (Page 54)"
+            },
+            {
+                question: "In X-linked Recessive inheritance, if the father is affected, what is the outcome for his daughters?",
+                options: [
+                    "All daughters will be affected.",
+                    "All daughters will be carriers.",
+                    "50% of daughters will be carriers.",
+                    "No daughters will be carriers."
+                ],
+                answer: 1,
+                explanation: "B) All daughters will be carriers. (Page 54)"
+            },
+            {
+                question: "Which of the following is an example of an X-linked Recessive disease?",
+                options: [
+                    "Huntington's Disease",
+                    "Marfan Syndrome",
+                    "Glucose-6-Phosphate Dehydrogenase (G6PD) Deficiency",
+                    "Charcot-Marie-Tooth X1"
+                ],
+                answer: 2,
+                explanation: "C) Glucose-6-Phosphate Dehydrogenase (G6PD) Deficiency (Page 55)"
+            },
+            {
+                question: "Duchenne Muscular Dystrophy is characterized by:",
+                options: [
+                    "Chorea movements and dementia.",
+                    "Tall stature and lens dislocation.",
+                    "Bone pain and hearing loss.",
+                    "Proximal muscle weakness and calf hypertrophy."
+                ],
+                answer: 3,
+                explanation: "D) Proximal muscle weakness and calf hypertrophy. (Page 55)"
+            },
+            {
+                question: "Fragile X syndrome is characterized by:",
+                options: [
+                    "Hemolytic anemia.",
+                    "Intellectual disability, long face, and large ears.",
+                    "Progressive muscle weakness.",
+                    "Skeletal abnormalities."
+                ],
+                answer: 1,
+                explanation: "B) Intellectual disability, long face, and large ears. (Page 56)"
+            },
+            {
+                question: "Hemophilia is a disorder of:",
+                options: [
+                    "Muscle function",
+                    "Connective tissue",
+                    "Blood clotting",
+                    "Glucose metabolism"
+                ],
+                answer: 2,
+                explanation: "C) Blood clotting (Page 56)"
+            },
+            {
+                question: "Y-linked inheritance is characterized by:",
+                options: [
+                    "Transmission from fathers to all their children.",
+                    "Transmission from fathers to their sons only.",
+                    "Transmission from mothers to their sons only.",
+                    "Transmission from either parent."
+                ],
+                answer: 1,
+                explanation: "B) Transmission from fathers to their sons only. (Page 57)"
+            },
+            {
+                question: "Which of the following is a condition associated with Y-linked inheritance?",
+                options: [
+                    "Y Chromosome Infertility",
+                    "Hemophilia",
+                    "Duchenne Muscular Dystrophy",
+                    "Huntington's Disease"
+                ],
+                answer: 0,
+                explanation: "A) Y Chromosome Infertility (Page 58)"
+            },
+            {
+                question: "Mitochondrial DNA is inherited exclusively from:",
+                options: [
+                    "The father",
+                    "The mother",
+                    "Both parents equally",
+                    "Randomly from either parent"
+                ],
+                answer: 1,
+                explanation: "B) The mother (Page 61)"
+            },
+            {
+                question: "In Mitochondrial inheritance:",
+                options: [
+                    "Only males are affected.",
+                    "Only females are affected.",
+                    "It skips generations.",
+                    "Both males and females can be affected."
+                ],
+                answer: 3,
+                explanation: "D) Both males and females can be affected. (Page 61)"
+            },
+            {
+                question: "Which of the following is an example of a Mitochondrial disorder?",
+                options: [
+                    "Cystic Fibrosis",
+                    "Leber Hereditary Optic Neuropathy (LHON)",
+                    "Sickle Cell Disease",
+                    "Marfan Syndrome"
+                ],
+                answer: 1,
+                explanation: "B) Leber Hereditary Optic Neuropathy (LHON) (Page 62)"
+            },
+            {
+                question: "Myoclonic Epilepsy with Ragged Red Fibers (MERRF) is characterized by:",
+                options: [
+                    "Progressive myoclonic epilepsy and hearing loss.",
+                    "Vision loss and tremors.",
+                    "Intellectual disability and large testes.",
+                    "Bone pain and skeletal abnormalities."
+                ],
+                answer: 0,
+                explanation: "A) Progressive myoclonic epilepsy and hearing loss. (Page 62)"
+            },
+            {
+                question: "Complex or Multifactorial disorders are caused by:",
+                options: [
+                    "Mutations in a single gene.",
+                    "Interaction of several genes and environmental factors.",
+                    "Chromosomal abnormalities.",
+                    "Mitochondrial DNA mutations."
+                ],
+                answer: 1,
+                explanation: "B) Interaction of several genes and environmental factors. (Page 63)"
+            },
+            {
+                question: "In Multifactorial inheritance, the phenotype is determined by:",
+                options: [
+                    "One dominant gene.",
+                    "A single recessive gene aided by environment.",
+                    "Genes that are always codominant.",
+                    "Multiple genes on different loci, each contributing a small amount."
+                ],
+                answer: 3,
+                explanation: "D) Multiple genes on different loci, each contributing a small amount. (Page 64)"
+            },
+            {
+                question: "Which of the following is an example of a Multifactorial disorder?",
+                options: [
+                    "Down Syndrome",
+                    "Huntington's Disease",
+                    "Cystic Fibrosis",
+                    "Diabetes"
+                ],
+                answer: 3,
+                explanation: "D) Diabetes (Page 65)"
+            },
+            {
+                question: "Which type of genetic disease is represented by Hemophilia in Queen Victoria's family?",
+                options: [
+                    "Chromosomal Disorder",
+                    "Single Gene Disorder",
+                    "Multifactorial Disorder",
+                    "Mitochondrial Disorder"
+                ],
+                answer: 1,
+                explanation: "B) Single Gene Disorder (Page 3)"
+            },
+            {
+                question: "Down Syndrome is an example of a:",
+                options: [
+                    "Chromosomal Disorder",
+                    "Single Gene Disorder",
+                    "Multifactorial Disorder",
+                    "Mitochondrial Disorder"
+                ],
+                answer: 0,
+                explanation: "A) Chromosomal Disorder (Page 3)"
+            },
+            {
+                question: "Cancer, as discussed in the context of genetic diseases, is primarily classified as a:",
+                options: [
+                    "Single Gene Disorder",
+                    "Chromosomal Disorder",
+                    "Multifactorial Disorder",
+                    "Mitochondrial Disorder"
+                ],
+                answer: 2,
+                explanation: "C) Multifactorial Disorder (Page 3)"
+            },
+            {
+                question: "In a pedigree, a filled (black) circle typically represents:",
+                options: [
+                    "An unaffected female.",
+                    "An affected female.",
+                    "A deceased female.",
+                    "A female carrier."
+                ],
+                answer: 1,
+                explanation: "B) An affected female. (Pages 17-18, 20-21)"
+            },
+            {
+                question: "In a pedigree, a square represents:",
+                options: [
+                    "A female.",
+                    "A pregnancy.",
+                    "A deceased individual.",
+                    "A male."
+                ],
+                answer: 3,
+                explanation: "D) A male. (Pages 17-18)"
+            },
+            {
+                question: "A horizontal line connecting a circle and a square in a pedigree represents:",
+                options: [
+                    "Siblings.",
+                    "A marriage or partnership.",
+                    "Parent-offspring relationship.",
+                    "Consanguinity."
+                ],
+                answer: 1,
+                explanation: "B) A marriage or partnership. (Pages 17-18)"
+            },
+            {
+                question: "A vertical line in a pedigree connecting parents to their children is called a:",
+                options: [
+                    "Line of descent.",
+                    "Marriage line.",
+                    "Sibling line.",
+                    "Consanguinity line."
+                ],
+                answer: 0,
+                explanation: "A) Line of descent. (Pages 17-18)"
+            },
+            {
+                question: "A diamond shape in a pedigree is often used to represent:",
+                options: [
+                    "An affected individual of unspecified sex.",
+                    "A pregnancy.",
+                    "A deceased individual.",
+                    "A proband."
+                ],
+                answer: 0,
+                explanation: "A) An affected individual of unspecified sex. (Pages 17-18)"
+            },
+            {
+                question: "A diagonal line through a symbol in a pedigree indicates:",
+                options: [
+                    "The individual is a carrier.",
+                    "The individual is the proband.",
+                    "The individual is deceased.",
+                    "The individual is adopted."
+                ],
+                answer: 2,
+                explanation: "C) The individual is deceased. (Pages 17-18)"
+            }
+        ];
+
+        // Quiz state variables
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let incorrectQuestions = [];
+
+        // DOM elements
+        const quizContainer = document.getElementById('quiz-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const currentQuestionEl = document.getElementById('current-question');
+        const totalQuestionsEl = document.getElementById('total-questions');
+        const scoreEl = document.getElementById('score');
+        const totalScoreEl = document.getElementById('total-score');
+        const resultsContainer = document.getElementById('results');
+        const finalScoreEl = document.getElementById('final-score');
+        const performanceMessageEl = document.getElementById('performance-message');
+        const restartBtn = document.getElementById('restart-btn');
+        const reviewBtn = document.getElementById('review-btn');
+        const reviewSection = document.getElementById('review-section');
+        const incorrectQuestionsList = document.getElementById('incorrect-questions-list');
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        const lightText = document.querySelector('.light-text');
+        const darkText = document.querySelector('.dark-text');
+
+        // Initialize quiz
+        function initQuiz() {
+            totalQuestionsEl.textContent = quizData.length;
+            totalScoreEl.textContent = quizData.length;
+            showQuestion();
+            updateProgressBar();
+            
+            // Initialize dark mode based on system preference
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.body.classList.add('dark-mode');
+                darkModeToggle.checked = true;
+                updateToggleText(true);
+            } else {
+                updateToggleText(false);
+            }
+            
+            // Event listeners
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            restartBtn.addEventListener('click', restartQuiz);
+            reviewBtn.addEventListener('click', showIncorrectQuestions);
+            darkModeToggle.addEventListener('change', toggleDarkMode);
+        }
+
+        // Toggle dark mode
+        function toggleDarkMode() {
+            const isDarkMode = darkModeToggle.checked;
+            document.body.classList.toggle('dark-mode', isDarkMode);
+            updateToggleText(isDarkMode);
+        }
+
+        // Update toggle text opacity
+        function updateToggleText(isDarkMode) {
+            if (isDarkMode) {
+                lightText.style.opacity = '0.5';
+                darkText.style.opacity = '1';
+            } else {
+                lightText.style.opacity = '1';
+                darkText.style.opacity = '0.5';
+            }
+        }
+
+        // Show current question
+        function showQuestion() {
+            currentQuestionEl.textContent = currentQuestion + 1;
+            scoreEl.textContent = score;
+            
+            const question = quizData[currentQuestion];
+            let optionsHTML = '';
+            
+            question.options.forEach((option, index) => {
+                let optionClass = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionClass += ' selected';
+                    if (index === question.answer) {
+                        optionClass += ' correct';
+                    } else {
+                        optionClass += ' incorrect';
+                    }
+                }
+                
+                optionsHTML += `
+                    <div class="${optionClass}" data-index="${index}">
+                        ${String.fromCharCode(65 + index)}) ${option}
+                    </div>
+                `;
+            });
+            
+            let feedbackHTML = '';
+            if (userAnswers[currentQuestion] !== null) {
+                const isCorrect = userAnswers[currentQuestion] === question.answer;
+                feedbackHTML = `
+                    <div class="feedback ${isCorrect ? 'correct' : 'incorrect'}">
+                        ${isCorrect ? '✓ Correct!' : '✗ Incorrect!'} 
+                        ${!isCorrect ? `Correct answer: ${String.fromCharCode(65 + question.answer)}) ${question.options[question.answer]}` : ''}
+                        <br><br>Explanation: ${question.explanation}
+                    </div>
+                `;
+            }
+            
+            quizContainer.innerHTML = `
+                <div class="question">
+                    <div class="question-number">Question ${currentQuestion + 1}/${quizData.length}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">${optionsHTML}</div>
+                    ${feedbackHTML}
+                </div>
+            `;
+            
+            // Add event listeners to options
+            const optionElements = quizContainer.querySelectorAll('.option');
+            optionElements.forEach(option => {
+                option.addEventListener('click', selectOption);
+            });
+            
+            // Update navigation buttons
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.textContent = currentQuestion === quizData.length - 1 ? 'Finish Quiz' : 'Next';
+        }
+
+        // Select an option
+        function selectOption(e) {
+            if (userAnswers[currentQuestion] !== null) return; // Already answered
+            
+            const selectedOption = e.currentTarget;
+            const selectedIndex = parseInt(selectedOption.dataset.index);
+            
+            userAnswers[currentQuestion] = selectedIndex;
+            
+            // Check if answer is correct
+            if (selectedIndex === quizData[currentQuestion].answer) {
+                score++;
+                scoreEl.textContent = score;
+            } else {
+                // Add to incorrect questions list
+                incorrectQuestions.push({
+                    question: quizData[currentQuestion].question,
+                    userAnswer: selectedIndex,
+                    correctAnswer: quizData[currentQuestion].answer,
+                    options: quizData[currentQuestion].options,
+                    explanation: quizData[currentQuestion].explanation,
+                    questionNumber: currentQuestion + 1
+                });
+            }
+            
+            showQuestion();
+            updateProgressBar();
+        }
+
+        // Show next question
+        function showNextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Show previous question
+        function showPreviousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // Show results
+        function showResults() {
+            quizContainer.style.display = 'none';
+            document.querySelector('.navigation').style.display = 'none';
+            document.querySelector('.progress-container').style.display = 'none';
+            document.querySelector('.stats').style.display = 'none';
+            
+            finalScoreEl.textContent = score;
+            
+            // Performance message
+            const percentage = (score / quizData.length) * 100;
+            let message = '';
+            if (percentage >= 80) {
+                message = 'Excellent! You have a strong understanding of Patterns of Inheritance in Human Genetics.';
+            } else if (percentage >= 60) {
+                message = 'Good job! You have a solid grasp of the material.';
+            } else if (percentage >= 40) {
+                message = 'Not bad! Review the material and try again.';
+            } else {
+                message = 'Keep studying! Review the lectures and try again.';
+            }
+            
+            performanceMessageEl.textContent = message;
+            resultsContainer.style.display = 'block';
+            
+            // Show review button only if there are incorrect answers
+            if (incorrectQuestions.length > 0) {
+                reviewBtn.style.display = 'inline-block';
+            } else {
+                reviewBtn.style.display = 'none';
+            }
+        }
+
+        // Show incorrect questions
+        function showIncorrectQuestions() {
+            resultsContainer.style.display = 'none';
+            reviewSection.style.display = 'block';
+            
+            let incorrectHTML = '';
+            incorrectQuestions.forEach((item, index) => {
+                incorrectHTML += `
+                    <div class="review-question">
+                        <div class="review-question-number">Question ${item.questionNumber}</div>
+                        <div class="review-question-text">${item.question}</div>
+                        <div>Your answer: ${String.fromCharCode(65 + item.userAnswer)}) ${item.options[item.userAnswer]}</div>
+                        <div class="review-answer review-correct">Correct answer: ${String.fromCharCode(65 + item.correctAnswer)}) ${item.options[item.correctAnswer]}</div>
+                        <div class="review-explanation">${item.explanation}</div>
+                    </div>
+                `;
+            });
+            
+            incorrectQuestionsList.innerHTML = incorrectHTML;
+        }
+
+        // Restart quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            incorrectQuestions = [];
+            
+            quizContainer.style.display = 'block';
+            document.querySelector('.navigation').style.display = 'flex';
+            document.querySelector('.progress-container').style.display = 'block';
+            document.querySelector('.stats').style.display = 'flex';
+            resultsContainer.style.display = 'none';
+            reviewSection.style.display = 'none';
+            
+            showQuestion();
+            updateProgressBar();
+        }
+
+        // Initialize the quiz when the page loads
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
